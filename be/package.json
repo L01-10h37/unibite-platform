@@ -5,7 +5,12 @@
   "type": "module",
   "scripts": {
     "start": "node app.js",
-    "dev": "node --watch app.js"
+    "dev": "node --watch app.js",
+    "test": "mkdir -p coverage && node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info 'test/**/*.test.js'"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "engines": { 
+    "node": ">=24 <25" 
   },
   "dependencies": {
     "@sentry/node": "^10.55.0",
